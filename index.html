@@ -1,5 +1,26 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="보건교사를 위한 하루 한 장 의학 브리핑"></head><body>
-<title>보건브리프</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>보건브리프 · 보건교사를 위한 하루 한 장 의학 브리핑</title>
+<meta name="description" content="보건교사를 위한 하루 한 장 의학 브리핑. 국내·해외 의약품, 치료법, 주요 보건 사건 소식을 매일 정리해요.">
+<link rel="canonical" href="https://brief.mokkanurse.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="보건브리프">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="보건브리프 · 오늘의 보건 소식">
+<meta property="og:description" content="보건교사를 위한 하루 한 장 의학 브리핑. 국내·해외 의약품, 치료법, 주요 보건 사건을 매일 정리해요.">
+<meta property="og:url" content="https://brief.mokkanurse.com/">
+<meta property="og:image" content="https://brief.mokkanurse.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="보건브리프 — 보건교사를 위한 하루 한 장 의학 브리핑">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="보건브리프 · 오늘의 보건 소식">
+<meta name="twitter:description" content="보건교사를 위한 하루 한 장 의학 브리핑">
+<meta name="twitter:image" content="https://brief.mokkanurse.com/og.png">
+<meta name="theme-color" content="#3182f6">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap">
 <style>
   /* Toss 스타일: 회색 바탕 위 흰 카드, 큰 굵은 제목, 파란 포인트 하나, 군더더기 없는 여백 */
   :root{
@@ -7,40 +28,46 @@
     --surface:#ffffff;
     --ink:#191f28;
     --muted:#4e5968;
-    --faint:#8b95a1;
+    --faint:#6b7684;       /* 날짜·출처 등 보조 글자: 흰 바탕 대비 4.5:1 이상 */
     --line:#e5e8eb;
     --track:#e5e8eb;
     --accent:#3182f6;
     --accent-deep:#1b64da;
     --accent-soft:#e8f3ff;
-    --mustard:#f59e0b;
+    --mustard:#b45309;     /* 글자로 쓰는 주황: 대비 확보 */
+    --mustard-dot:#f59e0b;
     --mustard-soft:#fff3dc;
-    --coral:#f04452;
+    --coral:#d22030;
+    --coral-dot:#f04452;
     --coral-soft:#ffebee;
+    --paper:#0a7d55;       /* "논문" 배지 */
+    --paper-soft:#e3f6ee;
     --shadow:0 2px 12px rgba(2,32,71,.06);
     --shadow-lg:0 8px 28px rgba(2,32,71,.10);
     --ease:cubic-bezier(0.2,0.8,0.2,1);
   }
   @media (prefers-color-scheme: dark){
     :root:not([data-theme="light"]){
-      --bg:#101013;--surface:#1c1c22;--ink:#f2f4f6;--muted:#b0b8c1;--faint:#8b95a1;
-      --line:#2c2c35;--track:#2c2c35;--accent:#4593fc;--accent-deep:#6aa9ff;--accent-soft:#1b2a41;
-      --mustard:#ffb84d;--mustard-soft:#3a2a14;--coral:#ff6b78;--coral-soft:#3b1d22;
+      --bg:#101013;--surface:#1c1c22;--ink:#f2f4f6;--muted:#b0b8c1;--faint:#9aa4af;
+      --line:#2c2c35;--track:#2c2c35;--accent:#4593fc;--accent-deep:#8bbcff;--accent-soft:#1b2a41;
+      --mustard:#ffb84d;--mustard-dot:#ffb84d;--mustard-soft:#3a2a14;--coral:#ff8a94;--coral-dot:#ff6b78;--coral-soft:#3b1d22;
+      --paper:#4fd1a0;--paper-soft:#123327;
       --shadow:0 2px 12px rgba(0,0,0,.35);--shadow-lg:0 8px 28px rgba(0,0,0,.5);
       color-scheme:dark;
     }
   }
   :root[data-theme="dark"]{
-    --bg:#101013;--surface:#1c1c22;--ink:#f2f4f6;--muted:#b0b8c1;--faint:#8b95a1;
-    --line:#2c2c35;--track:#2c2c35;--accent:#4593fc;--accent-deep:#6aa9ff;--accent-soft:#1b2a41;
-    --mustard:#ffb84d;--mustard-soft:#3a2a14;--coral:#ff6b78;--coral-soft:#3b1d22;
+    --bg:#101013;--surface:#1c1c22;--ink:#f2f4f6;--muted:#b0b8c1;--faint:#9aa4af;
+    --line:#2c2c35;--track:#2c2c35;--accent:#4593fc;--accent-deep:#8bbcff;--accent-soft:#1b2a41;
+    --mustard:#ffb84d;--mustard-dot:#ffb84d;--mustard-soft:#3a2a14;--coral:#ff8a94;--coral-dot:#ff6b78;--coral-soft:#3b1d22;
+    --paper:#4fd1a0;--paper-soft:#123327;
     --shadow:0 2px 12px rgba(0,0,0,.35);--shadow-lg:0 8px 28px rgba(0,0,0,.5);
     color-scheme:dark;
   }
 
   *{box-sizing:border-box;}
   body{
-    background:var(--bg); color:var(--ink);
+    margin:0;background:var(--bg); color:var(--ink);
     font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",-apple-system,BlinkMacSystemFont,sans-serif;
     font-size:16px; line-height:1.6; word-break:keep-all; font-variant-numeric:tabular-nums;
     -webkit-font-smoothing:antialiased;
@@ -48,112 +75,119 @@
   a{color:inherit;text-decoration:none;}
   button{font-family:inherit;}
   h1,h2,h3,p{margin:0;}
-  .page{max-width:1200px;margin:0 auto;padding:20px 24px 72px;}
-
-  /* nav */
-  .nav-brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.02em;}
-  .nav-brand .mark{width:30px;height:30px;border-radius:10px;background:var(--accent);display:flex;align-items:center;justify-content:center;flex:none;}
-  .nav-brand .mark svg{width:15px;height:15px;}
-  .nav-link{
-    display:inline-flex;align-items:center;font-size:14px;font-weight:600;color:var(--accent);
-    background:var(--accent-soft);padding:9px 16px;border-radius:12px;
-    transition:transform .2s var(--ease),filter .2s var(--ease);
-  }
-  .nav-link:hover{filter:brightness(.97);}
-  .nav-link:active{transform:scale(.96);}
+  .page{max-width:1320px;margin:0 auto;padding:20px 24px 72px;}
 
   /* header */
-  .hero-head{padding:0 0 28px;}
+  .hero-head{padding:8px 0 24px;}
+  .title-row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px 22px;}
+  .nav-brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.02em;color:var(--accent);padding-right:22px;border-right:1px solid var(--line);}
+  .nav-brand .mark{width:38px;height:38px;border-radius:12px;background:var(--accent);display:flex;align-items:center;justify-content:center;flex:none;}
+  .nav-brand .mark svg{width:18px;height:18px;}
+  .hero-head h1{font-size:clamp(26px,4.2vw,42px);font-weight:800;letter-spacing:-.035em;line-height:1.25;}
   .eyebrow{
     display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px 8px;font-size:13.5px;font-weight:600;
-    color:var(--accent);background:var(--accent-soft);padding:7px 12px;border-radius:10px;
+    color:var(--accent-deep);background:var(--accent-soft);padding:7px 12px;border-radius:10px;
   }
   .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none;}
-  .eyebrow .updated{
-    font-weight:500;color:var(--accent);opacity:.85;padding-left:10px;margin-left:2px;
-    border-left:1px solid color-mix(in srgb,var(--accent) 35%,transparent);
-  }
-  .updated-pill .updated{padding-left:0;margin-left:0;border-left:none;opacity:1;}
-  .title-row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px 22px;}
-  .title-row .nav-brand{font-size:20px;color:var(--accent);padding-right:22px;border-right:1px solid var(--line);}
-  .title-row .nav-brand .mark{width:38px;height:38px;border-radius:12px;}
-  .title-row .nav-brand .mark svg{width:18px;height:18px;}
   .title-row .eyebrow{align-self:flex-end;margin-bottom:5px;}
-  .hero-head h1{font-size:clamp(30px,4.2vw,42px);font-weight:800;letter-spacing:-.035em;line-height:1.25;}
-  .tabs-row{display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:12px 20px;margin:0 0 36px;}
-  .tabs-row .tabs{margin:0;}
-  .tabs-row .nav-link{margin-left:auto;}
 
-  /* tabs: 회색 트랙 위에 흰 알약 */
-  .tabs{display:inline-flex;gap:2px;margin:0 0 36px;background:var(--track);border-radius:14px;padding:4px;max-width:100%;}
+  .tabs-row{display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:12px 20px;margin:0 0 28px;}
+  .tabs-row .updated-pill{margin-left:auto;}
+  .tabs{display:inline-flex;gap:2px;margin:0;background:var(--track);border-radius:14px;padding:4px;max-width:100%;}
   .tab{
-    appearance:none;border:none;background:transparent;color:var(--faint);
+    appearance:none;border:none;background:transparent;color:var(--muted);
     font-family:inherit;font-size:15px;font-weight:700;padding:10px 22px;border-radius:11px;cursor:pointer;
     display:flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;
     transition:background .25s var(--ease),color .25s var(--ease),transform .2s var(--ease);
   }
   .tab:active{transform:scale(.96);}
   .tab:hover{color:var(--ink);}
-  .tab:focus-visible,.card:focus-visible,.nav-link:focus-visible,.page-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
-  .tab .count{font-size:12.5px;font-weight:700;color:var(--faint);}
+  .tab:focus-visible,.card:focus-visible,.page-btn:focus-visible,.foot-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  .tab .count{font-size:12.5px;font-weight:700;color:var(--muted);}
+  .tab .count:empty{display:none;}
   .tab.active{background:var(--surface);color:var(--ink);box-shadow:0 1px 4px rgba(2,32,71,.10);}
-  .tab.active .count{color:var(--accent);}
+  .tab.active .count{color:var(--accent-deep);}
+
+  /* 오늘 꼭 볼 1건 */
+  .hero-card{
+    display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;align-items:end;
+    background:var(--surface);border-radius:28px;padding:30px 32px 26px;margin:0 0 40px;
+    box-shadow:var(--shadow);border:2px solid var(--accent-soft);
+    transition:transform .35s var(--ease),box-shadow .35s var(--ease);
+  }
+  .hero-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);}
+  .hero-card .hero-label{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:800;color:var(--accent-deep);margin-bottom:6px;}
+  .hero-card .hero-label .chip{margin:0;}
+  .hero-card h3{grid-column:1;font-size:clamp(21px,2.4vw,28px);font-weight:800;letter-spacing:-.03em;line-height:1.35;}
+  .hero-card p{grid-column:1;color:var(--muted);font-size:16px;line-height:1.75;margin-top:8px;max-width:820px;}
+  .hero-card footer{grid-column:1;display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--faint);margin-top:14px;min-width:0;}
+  .hero-card .go-big{grid-column:2;grid-row:2/5;align-self:center;width:52px;height:52px;border-radius:16px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;}
+  .hero-card .go-big svg{width:22px;height:22px;}
 
   /* categories */
-  .category{margin-bottom:44px;}
-  .category h2{margin-bottom:16px;}
-  .tag{display:inline-flex;align-items:center;gap:10px;font-size:22px;font-weight:800;letter-spacing:-.025em;color:var(--ink);padding:0;background:none;}
+  .category{margin-bottom:40px;}
+  .category h2{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin-bottom:16px;}
+  .tag{display:inline-flex;align-items:center;gap:10px;font-size:22px;font-weight:800;letter-spacing:-.025em;color:var(--ink);}
   .tag .swatch{width:10px;height:10px;border-radius:50%;flex:none;}
-  .tag-drug .swatch{background:var(--mustard);}
+  .tag-drug .swatch{background:var(--mustard-dot);}
   .tag-treatment .swatch{background:var(--accent);}
-  .tag-incident .swatch{background:var(--coral);}
+  .tag-incident .swatch{background:var(--coral-dot);}
+  .cat-meta{font-size:13.5px;font-weight:600;color:var(--muted);} /* 회색 바탕 위라 더 진하게 */
 
   .cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:14px;}
   .cards > li{display:flex;min-width:0;}
   .card{
     flex:1;min-width:0;display:flex;flex-direction:column;background:var(--surface);border-radius:24px;
-    padding:26px 26px 22px;box-shadow:none;
+    padding:24px 24px 20px;
     opacity:0;transform:translateY(14px);
     transition:transform .45s var(--ease),box-shadow .35s var(--ease),opacity .45s var(--ease);
   }
   .card.visible{opacity:1;transform:translateY(0);}
   .card:hover,.card:focus-visible{transform:translateY(-3px);box-shadow:var(--shadow-lg);}
   .card:active{transform:scale(.98);transition-duration:.12s;}
-  .card h3{font-size:19px;font-weight:700;letter-spacing:-.02em;line-height:1.45;color:var(--ink);margin-bottom:12px;}
-  .card p{margin:0 0 20px;color:var(--muted);font-size:15px;line-height:1.7;max-width:none;}
-  .card footer{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--faint);margin-top:auto;min-width:0;}
-  .kind{font-size:12px;font-weight:700;padding:3px 8px;border-radius:6px;color:var(--accent);background:var(--accent-soft);flex:none;}
-  .card footer .date{font-weight:500;flex:none;}
-  .card footer .source{font-weight:600;color:var(--faint);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;}
-  .card footer .sep{width:3px;height:3px;border-radius:50%;background:var(--faint);opacity:.6;flex:none;}
+  .card h3{font-size:18.5px;font-weight:700;letter-spacing:-.02em;line-height:1.45;color:var(--ink);margin-bottom:10px;
+    display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;}
+  /* 요약은 최대 4줄: 카드 높이를 고르게 */
+  .card p{margin:0 0 18px;color:var(--muted);font-size:15px;line-height:1.7;
+    display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;min-height:calc(1.7em * 4);}
+  .card footer,.hero-card footer{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--faint);min-width:0;}
+  .card footer{margin-top:auto;}
+  .kind{font-size:12px;font-weight:700;padding:3px 8px;border-radius:6px;color:var(--accent-deep);background:var(--accent-soft);flex:none;}
+  .kind-paper{color:var(--paper);background:var(--paper-soft);}
+  .date{font-weight:500;flex:none;}
+  .source{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;}
+  .sep{width:3px;height:3px;border-radius:50%;background:var(--faint);flex:none;}
   .go{margin-left:auto;flex:none;color:var(--faint);transition:transform .3s var(--ease),color .3s var(--ease);}
   .go svg{width:18px;height:18px;display:block;}
   .card:hover .go{transform:translate(2px,-2px);color:var(--accent);}
 
-  /* archive: 날짜 구분 없이 모든 기록을 한 목록으로, 페이지네이션 */
+  /* archive */
   .archive-search{
     display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);
-    border-radius:14px;padding:12px 16px;margin:-20px 0 14px;transition:border-color .2s var(--ease);
+    border-radius:14px;padding:12px 16px;margin:0 0 14px;transition:border-color .2s var(--ease);
   }
+  .archive-search[hidden]{display:none;}
   .archive-search:focus-within{border-color:var(--accent);}
   .archive-search-icon{width:18px;height:18px;flex:none;color:var(--faint);}
-  .archive-search input{
-    flex:1;border:none;outline:none;background:transparent;color:var(--ink);font-size:15px;font-family:inherit;min-width:0;
-  }
+  .archive-search input{flex:1;border:none;outline:none;background:transparent;color:var(--ink);font-size:16px;font-family:inherit;min-width:0;}
   .archive-search input::placeholder{color:var(--faint);}
   .archive-search-clear{
     appearance:none;border:none;background:var(--track);color:var(--muted);flex:none;cursor:pointer;
-    width:22px;height:22px;border-radius:50%;font-size:14px;line-height:1;display:flex;align-items:center;justify-content:center;
+    width:24px;height:24px;border-radius:50%;font-size:15px;line-height:1;display:flex;align-items:center;justify-content:center;
     transition:background .2s var(--ease),color .2s var(--ease);
   }
+  .archive-search-clear[hidden]{display:none;} /* display:flex 가 hidden 을 덮지 않게 */
   .archive-search-clear:hover{background:var(--coral-soft);color:var(--coral);}
-  .archive-count{color:var(--faint);font-size:13px;padding:0 2px 10px;}
-  .archive-msg{color:var(--faint);font-size:15px;padding:14px 2px;}
-  .chip{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:8px;margin-bottom:12px;}
+  .archive-count{color:var(--muted);font-size:13.5px;padding:0 2px 10px;}
+  .archive-msg{color:var(--muted);font-size:15px;padding:14px 2px;}
+  .chip{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:8px;margin-bottom:12px;align-self:flex-start;}
   .chip .swatch{width:7px;height:7px;border-radius:50%;flex:none;}
   .chip-drug{background:var(--mustard-soft);color:var(--mustard);}
+  .chip-drug .swatch{background:var(--mustard-dot);}
   .chip-treatment{background:var(--accent-soft);color:var(--accent-deep);}
+  .chip-treatment .swatch{background:var(--accent);}
   .chip-incident{background:var(--coral-soft);color:var(--coral);}
+  .chip-incident .swatch{background:var(--coral-dot);}
   .archive-pager{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:28px;flex-wrap:wrap;}
   .page-btn{
     appearance:none;border:none;background:var(--surface);color:var(--muted);font-weight:700;font-size:14px;
@@ -165,33 +199,44 @@
   .page-btn:active{transform:scale(.94);}
   .page-btn.active{background:var(--accent);color:#fff;}
 
-  .page-footer{margin-top:20px;background:var(--surface);border-radius:24px;padding:26px 28px;color:var(--faint);font-size:14px;line-height:1.75;}
+  .page-footer{margin-top:20px;background:var(--surface);border-radius:24px;padding:26px 28px;color:var(--muted);font-size:14px;line-height:1.75;}
   .page-footer strong{display:block;font-size:16px;font-weight:700;color:var(--ink);margin-bottom:6px;}
+  .foot-link{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-weight:700;color:var(--accent-deep);background:var(--accent-soft);padding:9px 14px;border-radius:12px;}
+  .loading{color:var(--muted);padding:20px 2px;}
 
-  @media (min-width:760px){
-    .cards{grid-template-columns:repeat(3,minmax(0,1fr));}
-  }
-  /* 국내·해외: 카테고리마다 뉴스 3개만, 한 줄로 */
-  #domestic .cards > li:nth-child(n+4),
-  #intl .cards > li:nth-child(n+4){display:none;}
+  @media (min-width:760px){ .cards{grid-template-columns:repeat(2,minmax(0,1fr));} }
+  @media (min-width:1080px){ .cards{grid-template-columns:repeat(3,minmax(0,1fr));} }
+  @media (min-width:1080px){ #archive .cards{grid-template-columns:repeat(3,minmax(0,1fr));} }
+  @media (min-width:1500px){ #archive .cards{grid-template-columns:repeat(4,minmax(0,1fr));} }
+
+  /* 모바일: 세로 목록, 머리 부분 낮게 */
   @media (max-width:759px){
-    #domestic .cards,#intl .cards{
-      display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(260px,84%);
-      overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;
-    }
-    #domestic .cards > li,#intl .cards > li{scroll-snap-align:start;min-width:0;}
+    .card p{-webkit-line-clamp:3;min-height:0;}
+    .hero-card{grid-template-columns:minmax(0,1fr);padding:22px 20px 20px;border-radius:24px;margin-bottom:30px;}
+    .hero-card .go-big{display:none;}
+    .hero-card p{font-size:15px;-webkit-line-clamp:4;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;}
   }
-  @media (prefers-reduced-motion:reduce){.tab,.card,.go,.nav-link,.page-btn{transition:none;}.card{opacity:1;transform:none;}}
-  @media (max-width:480px){
-    .page{padding:16px 16px 56px;}
-    .title-row .nav-brand{padding-right:0;border-right:none;width:100%;}
-    .tag{font-size:20px;}
-    .card{padding:22px 20px 18px;}
+  @media (max-width:520px){
+    .page{padding:10px 16px 56px;}
+    .hero-head{padding:4px 0 14px;}
+    .title-row{justify-content:flex-start;gap:6px 10px;}
+    .nav-brand{font-size:17px;padding-right:0;border-right:none;width:100%;}
+    .nav-brand .mark{width:30px;height:30px;border-radius:10px;}
+    .nav-brand .mark svg{width:15px;height:15px;}
+    .hero-head h1{font-size:24px;}
+    .title-row .eyebrow{display:none;}
+    .tabs-row{gap:8px;margin-bottom:18px;}
+    .tabs{width:100%;}
+    .tab{flex:1;padding:9px 6px;font-size:14.5px;}
+    .tabs-row .updated-pill{margin-left:0;font-size:12.5px;padding:5px 10px;}
+    .tag{font-size:19px;}
+    .category{margin-bottom:30px;}
+    .card{padding:20px 18px 16px;border-radius:20px;}
+    .card h3{font-size:17px;}
   }
+  @media (prefers-reduced-motion:reduce){.tab,.card,.go,.page-btn,.hero-card{transition:none;}.card{opacity:1;transform:none;}}
 </style>
-
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap">
-
+</head><body>
 <div class="page">
 
   <header class="hero-head">
@@ -206,261 +251,65 @@
   </header>
 
   <div class="tabs-row">
-  <nav class="tabs" role="tablist" aria-label="보기 선택">
-    <button class="tab active" data-target="domestic" role="tab" aria-selected="true">국내 <span class="count">9</span></button>
-    <button class="tab" data-target="intl" role="tab" aria-selected="false">해외 <span class="count">9</span></button>
-    <button class="tab" data-target="archive" role="tab" aria-selected="false">지난 기록</button>
-  </nav>
-  <span class="eyebrow updated-pill"><span class="dot"></span><span class="updated">업데이트 · 2026.10.08</span></span>
+    <nav class="tabs" role="tablist" aria-label="보기 선택">
+      <button class="tab active" data-target="domestic" role="tab" aria-selected="true">국내 <span class="count"></span></button>
+      <button class="tab" data-target="intl" role="tab" aria-selected="false">해외 <span class="count"></span></button>
+      <button class="tab" data-target="archive" role="tab" aria-selected="false">지난 기록 <span class="count"></span></button>
+    </nav>
+    <span class="eyebrow updated-pill"><span class="dot"></span><span class="updated">업데이트 확인 중</span></span>
   </div>
 
   <main>
+    <section class="region" id="domestic"><p class="loading">불러오는 중…</p></section>
+    <section class="region" id="intl" hidden><p class="loading">불러오는 중…</p></section>
 
-    <!-- 국내 -->
-    <section class="region" id="domestic">
-
-      <section class="category">
-        <h2><span class="tag tag-drug"><span class="swatch"></span>의약품</span></h2>
-        <ul class="cards">
-          <li><a class="card" href="https://daily.hankooki.com/news/articleView.html?idxno=1412931" target="_blank" rel="noopener noreferrer">
-            <h3>한미약품 GLP-1 비만 신약 '에페', 국산 45호로 허가</h3>
-            <p>식약처가 한미약품이 독자 개발한 GLP-1 계열 비만치료제 '에페오토인젝터주'(에페글레나타이드)를 허가했다. 당뇨가 없는 성인 비만·과체중 환자의 장기 체중관리를 위한 주사제로, 국내 임상 3상 40주 중간분석에서 평균 9.75%의 체중감소 효과가 확인됐다.</p>
-            <footer><span class="kind">뉴스</span><span class="date">2026.10.07</span><span class="sep"></span><span class="source">데일리한국</span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></footer>
-          </a></li>
-          <li><a class="card" href="https://www.newsis.com/view/NISX20260722_0003718497" target="_blank" rel="noopener noreferrer">
-            <h3>해외직구 식품서 마약성분 무더기 검출…식약처, 통관 차단</h3>
-            <p>식약처가 해외 온라인몰에서 판매되는 직구식품 32개를 검사한 결과 22개 제품에서 THC·미트라기닌·메셈브린 등 마약류 성분이 검출돼 국내 반입을 차단했다. 대부분 젤리·음료 형태로 일반식품처럼 보여 학생 등 소비자의 주의가 필요하다.</p>
-            <footer><span class="kind">뉴스</span><span class="date">2026.07.22</span><span class="sep"></span><span class="source">뉴시스</span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></footer>
-          </a></li>
-          <li><a class="card" href="https://www.korea.kr/news/policyNewsView.do?newsId=148972954" target="_blank" rel="noopener noreferrer">
-            <h3>어르신 독감·코로나19 예방접종, 오늘(6일)부터 앞당겨 시작</h3>
-            <p>질병관리청이 독감 유행 조기화에 대응해 접종 일정을 앞당겼다. 75세 이상은 오늘(10월 6일)부터 독감 백신을, 70세 이상은 10월 12일부터 코로나19 백신을 맞을 수 있으으며, 면역저하자 등 고위험군은 연령과 무관하게 오늘부터 의료진 상담 후 접종할 수 있다.</p>
-            <footer><span class="kind">뉴스</span><span class="date">2026.10.02</span><span class="sep"></span><span class="source">정책브리핑</span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></footer>
-          </a></li>
-        </ul>
-      </section>
-
-      <section class="category">
-        <h2><span class="tag tag-treatment"><span class="swatch"></span>치료법</span></h2>
-        <ul class="cards">
-          <li><a class="card" href="https://www.skbnews.kr/news/article.html?no=79161" target="_blank" rel="noopener noreferrer">
-            <h3>경주교육지원청, 교직원 심폐소생술·응급처치 교육 실시</h3>
-            <p>경주교육지원청이 9월 28일부터 10월 2일까지 소속 전 교직원을 대상으로 심폐소생술 이론·실습, 기도폐쇄 대처법, 자동심장충격기(AED) 사용법 등 응급처치 교육을 진행했다. 관내 모든 학교도 매년 학생·교직원 대상 동일 교육을 실시한다.</p>
-            <footer><span class="kind">뉴스</span><span class="date">2026.09.30</span><span class="sep"></span><span class="source">신경북뉴스</span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></footer>
-          </a></li>
-          <li><a class="card" href="https://www.wikitree.co.kr/articles/1152858" target="_blank" rel="noopener noreferrer">
-            <h3>학교 응급상황 대응력 높인다…보건교사 KBLS 전문교육</h3>
-            <p>전남·광주 교육청이 보건교사를 대상으로 심정지·기도폐쇄 응급상황 대응 교육을 실시했다. 최신 가이드라인 기반 심폐소생술 실습과 자동심장충격기(AED) 사용법을 교육하고, 이수자에게 KBLS Provider 자격을 부여했다.</p>
-            <footer><span class="kind">뉴스</span><span class="date">2026.08.17</span><span class="sep"></span><span class="source">위키트리</span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></footer>
-          </a></li>
-          <li><a class="card" href="https://www.hsj.co.kr/news/articleView.html?idxno=55754" target="_blank" rel="noopener noreferrer">
-            <h3>화성오산교육지원청, 보건교사 대상 '의약품 관리·치아외상 응급처치' 연수</h3>
-            <p>관내 초·중·고·특수학교 보건교사를 대상으로 전문약사의 보건실 의약품 관리·학생 약물 오남용 예방 교육과, 치과의사가 사례 중심으로 전하는 학생 치아외상 응급처치 실무 강의가 진행됐다.</p>
-            <footer><span class="kind">뉴스</span><span class="date">2026.10.02</span><span class="sep"></span><span class="source">화성저널</span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></footer>
-          </a></li>
-        </ul>
-      </section>
-
-      <section class="category">
-        <h2><span class="tag tag-incident"><span class="swatch"></span>주요사건 뉴스</span></h2>
-        <ul class="cards">
-          <li><a class="card" href="https://www.heraldk.com/article/2026100314002796695" target="_blank" rel="noopener noreferrer">
-            <h3>소아 응급실 '문턱' 가장 높아…응급진료 제한 1위 소아청소년과</h3>
-            <p>올해 1~6월 전국 응급의료기관의 진료제한 메시지 2만4256건 중 소아청소년과가 2985건으로 가장 많았다. 전체의 76.9%가 인력 부족이 원인으로, 소아 응급환자를 받아줄 병원을 찾기 어려운 상황이 이어지고 있다.</p>
-            <footer><span class="kind">뉴스</span><span class="date">2026.10.03</span><span class="sep"></span><span class="source">미주헤럴드경제</span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></footer>
-          </a></li>
-          <li><a class="card" href="https://www.youthdaily.co.kr/mobile/article.html?no=221686" target="_blank" rel="noopener noreferrer">
-            <h3>[기고] 간호법 시행 1년, 달라지지 않은 현장</h3>
-            <p>2024년 제정된 간호법 시행 1년을 맞았지만 진료지원(PA) 간호사의 교육 기준과 업무범위가 병원별 관행에 따라 다르고, 간호사 1인당 적정환자수 기준도 강제력과 재정지원이 없어 실효성이 낮다는 지적이 나온다.</p>
-            <footer><span class="kind">뉴스</span><span class="date">2026.06.27</span><span class="sep"></span><span class="source">청년일보</span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></footer>
-          </a></li>
-          <li><a class="card" href="https://sbsstar.net/article/N1008615673/over-230-students-and-staff-show-symptoms-of-food-poisoning-at-elementary-school-in-gongju" target="_blank" rel="noopener noreferrer">
-            <h3>공주 한 초등학교서 학생·교직원 230여명 식중독 의심 증상</h3>
-            <p>충남 공주의 한 초등학교에서 학생과 교직원 약 230명이 구토·설사 등 식중독 의심 증상을 보여 교육청과 보건당국이 급식 잔반·조리기구 검사와 합동 역학조사를 진행했다. 학교는 급식을 중단하고 대체식을 제공했다.</p>
-            <footer><span class="kind">뉴스</span><span class="date">2026.06.18</span><span class="sep"></span><span class="source">SBS</span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></footer>
-          </a></li>
-        </ul>
-      </section>
-
-    </section>
-
-    <!-- 해외 -->
-    <section class="region" id="intl" hidden>
-
-      <section class="category">
-        <h2><span class="tag tag-drug"><span class="swatch"></span>의약품</span></h2>
-        <ul class="cards">
-          <li><a class="card" href="https://www.fda.gov/drugs/resources-information-approved-drugs/fda-approves-pirtobrutinib-previously-untreated-chronic-lymphocytic-leukemia-or-small-lymphocytic" target="_blank" rel="noopener noreferrer">
-            <h3>美 FDA, 만성 림프구성 백혈병 1차 치료제 피르토브루티닙 승인</h3>
-            <p>FDA가 이전 치료를 받지 않은 만성 림프구성 백혈병(CLL) 및 소림프구성 림프종(SLL) 환자를 위한 피르토브루티닙을 승인했다. 경구용 BTK 억제제로 1차 치료 단계에서 쓸 수 있는 선택지가 늘었다.</p>
-            <footer><span class="kind">뉴스</span><span class="date">2026.10.02</span><span class="sep"></span><span class="source">FDA</span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></footer>
-          </a></li>
-          <li><a class="card" href="https://www.fda.gov/news-events/press-announcements/fda-approves-first-treatment-mct8-deficiency" target="_blank" rel="noopener noreferrer">
-            <h3>美 FDA, MCT8 결핍증 첫 치료제 승인</h3>
-            <p>FDA가 희귀 유전성 갑상선호르몬 수송 질환인 MCT8 결핍증에 대한 첫 치료제를 승인했다. 주로 소아기에 발병해 심각한 신경발달 장애를 일으키는 질환으로, 그간 치료제가 전혀 없었다.</p>
-            <footer><span class="kind">뉴스</span><span class="date">2026.09.28</span><span class="sep"></span><span class="source">FDA</span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></footer>
-          </a></li>
-          <li><a class="card" href="https://www.fda.gov/drugs/news-events-human-drugs/fda-approves-third-treatment-fibrodysplasia-ossificans-progressiva" target="_blank" rel="noopener noreferrer">
-            <h3>美 FDA, 희귀 유전질환 FOP 세 번째 치료제 승인</h3>
-            <p>FDA가 근육과 결합조직이 점차 뼈로 변하는 희귀 유전질환인 진행성 골화성 섬유이형성증(FOP)에 대한 세 번째 치료제를 승인했다. 치료 선택지가 넓어지며 환자 관리에 도움이 될 것으로 기대된다.</p>
-            <footer><span class="kind">뉴스</span><span class="date">2026.09.25</span><span class="sep"></span><span class="source">FDA</span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></footer>
-          </a></li>
-        </ul>
-      </section>
-
-      <section class="category">
-        <h2><span class="tag tag-treatment"><span class="swatch"></span>치료법</span></h2>
-        <ul class="cards">
-          <li><a class="card" href="https://www.who.int/news-room/events/detail/2026/10/07/default-calendar/launch-of-who-guidelines--integrated-management-of-obesity-in-children-and-adolescents" target="_blank" rel="noopener noreferrer">
-            <h3>WHO, 소아·청소년 비만 통합관리 가이드라인 발표</h3>
-            <p>WHO가 10월 7일 '소아·청소년 비만 통합관리' 가이드라인을 공식 발표했다. 식이·운동 등 비약물적 중재를 포함한 다학제적 접근을 제시해 학교 현장의 비만 관리 상담에도 참고할 수 있다.</p>
-            <footer><span class="kind">논문</span><span class="date">2026.10.07</span><span class="sep"></span><span class="source">WHO</span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></footer>
-          </a></li>
-          <li><a class="card" href="https://www.who.int/news/item/06-10-2026-who-reinforces-oral-disease-surveillance-with-an-updated-ncd-steps-module" target="_blank" rel="noopener noreferrer">
-            <h3>WHO, 구강질환 감시체계 강화 위한 NCD STEPS 모듈 개정</h3>
-            <p>WHO가 비전염성질환(NCD) 위험요인 조사도구인 STEPS에 구강질환 감시 모듈을 새롭게 포함해 각국의 구강건강 데이터 수집을 강화하기로 했다.</p>
-            <footer><span class="kind">뉴스</span><span class="date">2026.10.06</span><span class="sep"></span><span class="source">WHO</span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></footer>
-          </a></li>
-          <li><a class="card" href="https://news.europawire.eu/figo-urges-national-obgyn-societies-to-accelerate-postpartum-haemorrhage-prevention-and-care/eu-press-release/2026/10/05/15/23/03/181929/" target="_blank" rel="noopener noreferrer">
-            <h3>국제산부인과연맹(FIGO), 산후출혈 예방·대응 가속화 촉구</h3>
-            <p>FIGO가 세계 산모 사망의 주요 원인인 산후출혈의 예방·진단·치료 가속화를 각국 산부인과학회에 촉구했다. WHO·FIGO·국제조산사연맹의 통합 가이드라인을 현장에 적용하기 위한 교육자료와 프로토콜을 함께 제공한다.</p>
-            <footer><span class="kind">뉴스</span><span class="date">2026.10.05</span><span class="sep"></span><span class="source">FIGO</span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></footer>
-          </a></li>
-        </ul>
-      </section>
-
-      <section class="category">
-        <h2><span class="tag tag-incident"><span class="swatch"></span>주요사건 뉴스</span></h2>
-        <ul class="cards">
-          <li><a class="card" href="https://fox17.com/news/local/state-finds-multiple-safety-failures-after-ascension-saint-thomas-medication-mix-up" target="_blank" rel="noopener noreferrer">
-            <h3>美 테네시 병원 투약오류, 주정부 조사서 '중대 위반' 적발</h3>
-            <p>테네시 보건시설위원회 조사 결과, 관절치환술을 받은 환자 4명이 마취제 대신 칼륨 인산염을 투여받아 부작용을 겪었고 이 중 한 명은 하반신마비 진단을 받았다. 조사관들은 약국의 바코드 확인 체계 무시 등 여러 안전관리 부실을 '즉각적 위험'으로 분류했다.</p>
-            <footer><span class="kind">뉴스</span><span class="date">2026.08.27</span><span class="sep"></span><span class="source">FOX17(미국)</span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></footer>
-          </a></li>
-          <li><a class="card" href="https://www.euronews.com/health/2026/04/23/third-cancer-patient-dies-in-spanish-hospital-after-medication-error" target="_blank" rel="noopener noreferrer">
-            <h3>스페인 부르고스 병원 항암제 과다투여로 환자 3명 사망</h3>
-            <p>스페인 부르고스 대학병원에서 항암 조제 과정의 농도 오류로 환자 5명이 처방보다 많은 양을 투여받았고, 이 중 3명이 사망했다. 사법당국이 중대한 업무상 과실 여부를 조사 중이며 병원은 약물 안전 절차를 개선했다.</p>
-            <footer><span class="kind">뉴스</span><span class="date">2026.04.23</span><span class="sep"></span><span class="source">Euronews</span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></footer>
-          </a></li>
-          <li><a class="card" href="https://britbrief.co.uk/health/public/coroner-warning-after-patient-dies-during-200-mile-transfer.html" target="_blank" rel="noopener noreferrer">
-            <h3>英 치매 환자, 320km 병원 이송 중 모니터링 없이 사망…검시관 경고</h3>
-            <p>치매를 앓던 66세 여성이 다른 병원으로 7시간 동안 이송되는 중 의료진 모니터링 없이 방치돼 폐렴·패혈증으로 사망했다. 검시관은 이송 전 상태 재평가 체계가 없었던 점을 지적했고, 해당 병원은 이송 전 임상 재평가를 의무화하도록 정책을 수정했다.</p>
-            <footer><span class="kind">뉴스</span><span class="date">2026.10.04</span><span class="sep"></span><span class="source">BritBrief(영국)</span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></footer>
-          </a></li>
-        </ul>
-      </section>
-
-    </section>
-
-    <!-- 지난 기록: 모든 날짜를 최신순으로 한번에 보여주고, 많으면 페이지로 나눔 -->
+    <!-- 지난 기록: 기사 날짜 최신순, 같은 사건 중복 제거, 페이지로 나눔 -->
     <section class="region" id="archive" hidden>
       <div class="archive-search" id="archiveSearchWrap" hidden>
         <svg class="archive-search-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        <input type="text" id="archiveSearch" placeholder="약품명, 질환, 키워드로 검색" autocomplete="off" />
+        <input type="search" id="archiveSearch" placeholder="약품명, 질환, 키워드로 검색" autocomplete="off" aria-label="지난 기록 검색">
         <button type="button" id="archiveSearchClear" class="archive-search-clear" hidden aria-label="검색어 지우기">×</button>
       </div>
       <p class="archive-count" id="archiveCount" hidden></p>
-      <div id="archiveBody">
-        <p class="archive-msg" id="archiveMsg">불러오는 중…</p>
-      </div>
+      <div id="archiveBody"><p class="archive-msg">불러오는 중…</p></div>
       <nav class="archive-pager" id="archivePager" hidden aria-label="지난 기록 페이지"></nav>
     </section>
-
   </main>
 
   <footer class="page-footer">
     <strong>참고용 자료입니다</strong>
-    <p>이 페이지는 매일 자동으로 갱신되며, 매일자 기록이 "지난 기록" 탭에 함께 쌓입니다. 각 카드를 누르면 원문으로 이동합니다. 공개된 기사·논문·공식 발표를 정리한 참고 자료이며 의학적 진단이나 처방을 대체하지 않습니다.</p>
+    <p>이 페이지는 매일 자동으로 갱신되며, 날마다의 기록이 "지난 기록" 탭에 함께 쌓입니다. 각 카드를 누르면 원문으로 이동합니다. 공개된 기사·논문·공식 발표를 정리한 참고 자료이며 의학적 진단이나 처방을 대체하지 않습니다.</p>
+    <a class="foot-link" href="https://www.mokkanurse.com/" rel="noopener">모카 보건일지 (www.mokkanurse.com) →</a>
   </footer>
 
 </div>
+<noscript><p style="text-align:center;padding:20px">이 페이지는 자바스크립트를 켜야 소식이 보여요.</p></noscript>
 
 <script>
-/* 정적 사이트용: claude.ai 저장소 대신 data/digests.json 을 읽어요 */
-window.claude={use:function(){return Promise.resolve({collection:function(){var q={orderBy:function(){return q;},limit:function(){return q;},get:function(){return fetch('data/digests.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('load');return r.json();}).then(function(a){return {docs:a.map(function(d){return {data:function(){return d;}};})};});}};return q;}});}};
-</script>
-<script>
 (function(){
+  'use strict';
+  var CATS = ['drug','treatment','incident'];
+  var REGIONS = ['domestic','intl'];
+  var CATEGORY_LABEL = { drug:'의약품', treatment:'치료법', incident:'주요사건 뉴스' };
+  var REGION_LABEL = { domestic:'국내', intl:'해외' };
+  var KEEP = 3;                 // 카테고리마다 카드 수
+  var ARCHIVE_PAGE_SIZE = 12;
+  var GO_SVG = '<svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
   var tabs = document.querySelectorAll('.tab');
   var panels = { domestic: document.getElementById('domestic'), intl: document.getElementById('intl'), archive: document.getElementById('archive') };
 
-  var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function(entries){
-    entries.forEach(function(entry, i){
-      if(entry.isIntersecting){
-        setTimeout(function(){ entry.target.classList.add('visible'); }, i * 40);
-        io.unobserve(entry.target);
-      }
-    });
-  }, {threshold:0.12}) : null;
-
-  function revealVisible(){
-    document.querySelectorAll('.card:not(.visible)').forEach(function(card){
-      var isHidden = card.offsetParent === null;
-      if(isHidden) return;
-      if(io){ io.observe(card); } else { card.classList.add('visible'); }
-    });
-  }
-
-  tabs.forEach(function(tab){
-    tab.addEventListener('click', function(){
-      tabs.forEach(function(t){ t.classList.remove('active'); t.setAttribute('aria-selected','false'); });
-      tab.classList.add('active');
-      tab.setAttribute('aria-selected','true');
-      var target = tab.getAttribute('data-target');
-      Object.keys(panels).forEach(function(key){ panels[key].hidden = (key !== target); });
-      if(target === 'archive'){ loadArchive(); } else { revealVisible(); }
-    });
-  });
-
-  revealVisible();
-
-  /* ---- archive (지난 기록): 날짜 구분 없이 전체를 한 목록으로 모아 최신순, 페이지네이션 ---- */
-  var archiveBodyEl = document.getElementById('archiveBody');
-  var archivePagerEl = document.getElementById('archivePager');
-  var archiveLoaded = false;
-  var archiveDocs = [];
-  var archiveAllCards = [];
-  var archiveFilteredCards = [];
-  var ARCHIVE_PAGE_SIZE = 12;
-  var archiveCurrentPage = 1;
-  var archiveQuery = '';
-
-  var archiveSearchWrapEl = document.getElementById('archiveSearchWrap');
-  var archiveSearchEl = document.getElementById('archiveSearch');
-  var archiveSearchClearEl = document.getElementById('archiveSearchClear');
-  var archiveCountEl = document.getElementById('archiveCount');
-
-  var CATEGORY_LABEL = { drug:'의약품', treatment:'치료법', incident:'주요사건 뉴스' };
-  var REGION_LABEL = { domestic:'국내', intl:'해외' };
-
-  /* 검색: 제목·요약·출처·지역·카테고리명에서 대소문자 구분 없이 부분 일치 */
-  function matchesArchiveQuery(entry, q){
-    var item = entry.item || {};
-    var hay = [item.title, item.desc, item.source, REGION_LABEL[entry.region], CATEGORY_LABEL[entry.cat]]
-      .join(' ').toLowerCase();
-    return hay.indexOf(q) !== -1;
-  }
-
-  function applyArchiveFilter(){
-    var q = archiveQuery.trim().toLowerCase();
-    archiveFilteredCards = q ? archiveAllCards.filter(function(entry){ return matchesArchiveQuery(entry, q); }) : archiveAllCards.slice();
-    if(archiveSearchClearEl) archiveSearchClearEl.hidden = !archiveQuery;
-    renderArchivePage(1);
-  }
-
-  if(archiveSearchEl){
-    archiveSearchEl.addEventListener('input', function(){
-      archiveQuery = archiveSearchEl.value;
-      applyArchiveFilter();
-    });
-  }
-  if(archiveSearchClearEl){
-    archiveSearchClearEl.addEventListener('click', function(){
-      archiveQuery = '';
-      archiveSearchEl.value = '';
-      applyArchiveFilter();
-      archiveSearchEl.focus();
-    });
+  /* ---- 데이터: digests.json 을 한 번만 받아서 모든 화면이 같이 씀 ---- */
+  var dataPromise = null;
+  function loadData(){
+    if(!dataPromise){
+      dataPromise = fetch('data/digests.json', { cache:'no-cache' }) // 바뀌었을 때만 새로 받음(304)
+        .then(function(r){ if(!r.ok) throw new Error('load'); return r.json(); })
+        .then(function(a){ return (Array.isArray(a) ? a : []).filter(function(d){ return d && d.date; })
+          .sort(function(x, y){ return x.date < y.date ? 1 : x.date > y.date ? -1 : 0; }); })
+        .catch(function(e){ dataPromise = null; throw e; });
+    }
+    return dataPromise;
   }
 
   function escapeHtml(s){
@@ -468,168 +317,197 @@ window.claude={use:function(){return Promise.resolve({collection:function(){var 
       return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
     });
   }
+  function safeHref(h){ h = String(h || ''); return /^https?:\/\//i.test(h) ? h : '#'; }
+  function itemDate(it){ var m = String(it.date || '').match(/(\d{4})\D(\d{1,2})\D(\d{1,2})/); return m ? m[1] + '.' + ('0' + m[2]).slice(-2) + '.' + ('0' + m[3]).slice(-2) : ''; }
+  function shortDate(d){ return d ? d.slice(5) : ''; }
 
-  function cardHtml(item){
-    item = item || {};
-    return '<li><a class="card visible" href="' + escapeHtml(item.href || '#') + '" target="_blank" rel="noopener noreferrer">' +
-      '<h3>' + escapeHtml(item.title) + '</h3>' +
-      '<p>' + escapeHtml(item.desc) + '</p>' +
-      '<footer><span class="kind">' + escapeHtml(item.kind || '뉴스') + '</span><span class="date">' + escapeHtml(item.date || '') + '</span><span class="sep"></span><span class="source">' + escapeHtml(item.source || '') + '</span>' +
-      '<span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></footer>' +
-      '</a></li>';
+  /* ---- 같은 기사·같은 사건 묶기 ---- */
+  function urlKey(h){
+    try{ var u = new URL(h); return (u.hostname.replace(/^(www|m|mobile)\./, '') + u.pathname.replace(/\/+$/, '') + (/(^|&)(no|idxno|newsId|id)=/.test(u.search.slice(1)) ? u.search : '')).toLowerCase(); }
+    catch(e){ return String(h || '').toLowerCase(); }
+  }
+  function normTitle(t){ return String(t || '').replace(/^\s*(\[[^\]]*\]|[美英日中獨佛]\s)/g, '').replace(/[^0-9A-Za-z가-힣]/g, '').toLowerCase(); }
+  function bigrams(s){ var o = {}; for(var i = 0; i < s.length - 1; i++) o[s.substr(i, 2)] = 1; return o; }
+  function dice(a, b){
+    var A = bigrams(a), B = bigrams(b), na = 0, nb = 0, hit = 0, k;
+    for(k in A){ na++; if(B[k]) hit++; } for(k in B) nb++;
+    return na + nb ? 2 * hit / (na + nb) : 0;
+  }
+  function daysApart(a, b){ if(!a || !b) return 99; return Math.abs((Date.parse(a.replace(/\./g, '-')) - Date.parse(b.replace(/\./g, '-'))) / 864e5); }
+  /* 같은 사건: 주소가 같거나(www·모바일 주소 차이 무시), 같은 분류에서 기사 날짜가 3일 안이고 제목이 많이 닮음 */
+  /* 따옴표 안 이름(약 이름 등)이 서로 다르면 다른 소식 */
+  function quoted(t){ var m = String(t || '').match(/['‘"“]([^'’"”]{2,})['’"”]/); return m ? normTitle(m[1]) : ''; }
+  /* 같은 사건: 주소가 같거나(www·모바일 주소 차이 무시), 같은 지역·분류에서 기사 날짜가 7일 안이고 제목이 많이 닮음 */
+  function sameStory(x, y){
+    if(x.key === y.key) return true;
+    if(x.cat !== y.cat || x.region !== y.region) return false;
+    if(daysApart(x.date, y.date) > 7) return false;
+    if(x.q && y.q && dice(x.q, y.q) < 0.5) return false;
+    return dice(x.nt, y.nt) >= 0.45;
   }
 
-  /* 모든 날짜의 기록을 날짜 구분 없이 한 배열로 합치기 (최근 날짜 문서부터 순서대로 쌓아 최신 소식이 먼저 오게 함, 같은 기사 중복 제거) */
-  function flattenAllCards(docs){
-    var cats = ['drug','treatment','incident'];
-    var regions = ['domestic','intl'];
-    var seen = {};
+  /* 모든 브리핑의 기사를 한 줄로: 기사 날짜 최신순, 같은 사건은 하나만(가장 최근 브리핑에 실린 것) */
+  function allItems(docs){
     var out = [];
-    docs.forEach(function(d){
-      regions.forEach(function(r){
-        cats.forEach(function(c){
-          var arr = (d[r] && d[r][c]) || [];
-          arr.forEach(function(it){
+    docs.forEach(function(d, di){
+      REGIONS.forEach(function(r){
+        CATS.forEach(function(c){
+          ((d[r] && d[r][c]) || []).forEach(function(it){
             if(!it || !it.title) return;
-            var key = it.href || it.title;
-            if(seen[key]) return;
-            seen[key] = 1;
-            out.push({ item: it, region: r, cat: c });
+            out.push({ item: it, region: r, cat: c, doc: d.date, di: di, date: itemDate(it), key: urlKey(it.href), nt: normTitle(it.title), q: quoted(it.title) });
           });
         });
       });
     });
-    return out;
+    out.sort(function(a, b){ return a.date < b.date ? 1 : a.date > b.date ? -1 : a.di - b.di; });
+    var kept = [];
+    out.forEach(function(e){
+      for(var i = 0; i < kept.length; i++){ if(sameStory(kept[i], e)) return; }
+      kept.push(e);
+    });
+    return kept;
   }
 
-  function flatCardHtml(entry){
-    var item = entry.item || {};
-    return '<li><a class="card visible" href="' + escapeHtml(item.href || '#') + '" target="_blank" rel="noopener noreferrer">' +
-      '<span class="chip chip-' + entry.cat + '"><span class="swatch"></span>' + escapeHtml(REGION_LABEL[entry.region] || '') + ' · ' + escapeHtml(CATEGORY_LABEL[entry.cat] || '') + '</span>' +
-      '<h3>' + escapeHtml(item.title) + '</h3>' +
-      '<p>' + escapeHtml(item.desc) + '</p>' +
-      '<footer><span class="kind">' + escapeHtml(item.kind || '뉴스') + '</span><span class="date">' + escapeHtml(item.date || '') + '</span><span class="sep"></span><span class="source">' + escapeHtml(item.source || '') + '</span>' +
-      '<span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></footer>' +
-      '</a></li>';
+  /* ---- 카드 ---- */
+  function kindHtml(k){ k = k || '뉴스'; return '<span class="kind' + (k === '논문' ? ' kind-paper' : '') + '">' + escapeHtml(k) + '</span>'; }
+  function footHtml(e){
+    return '<footer>' + kindHtml(e.item.kind) + '<span class="date">' + escapeHtml(e.date) + '</span><span class="sep"></span><span class="source">' + escapeHtml(e.item.source || '') + '</span>' +
+      '<span class="go" aria-hidden="true">' + GO_SVG + '</span></footer>';
+  }
+  function chipHtml(e){ return '<span class="chip chip-' + e.cat + '"><span class="swatch"></span>' + escapeHtml(REGION_LABEL[e.region]) + ' · ' + escapeHtml(CATEGORY_LABEL[e.cat]) + '</span>'; }
+  function cardHtml(e, withChip){
+    return '<li><a class="card" href="' + escapeHtml(safeHref(e.item.href)) + '" target="_blank" rel="noopener noreferrer">' +
+      (withChip ? chipHtml(e) : '') +
+      '<h3>' + escapeHtml(e.item.title) + '</h3><p>' + escapeHtml(e.item.desc) + '</p>' + footHtml(e) + '</a></li>';
+  }
+  function heroHtml(e){
+    return '<a class="hero-card" href="' + escapeHtml(safeHref(e.item.href)) + '" target="_blank" rel="noopener noreferrer">' +
+      '<span class="hero-label">오늘 꼭 볼 소식 ' + chipHtml(e) + '</span>' +
+      '<h3>' + escapeHtml(e.item.title) + '</h3><p>' + escapeHtml(e.item.desc) + '</p>' +
+      '<footer>' + kindHtml(e.item.kind) + '<span class="date">' + escapeHtml(e.date) + '</span><span class="sep"></span><span class="source">' + escapeHtml(e.item.source || '') + '</span></footer>' +
+      '<span class="go-big" aria-hidden="true">' + GO_SVG + '</span></a>';
   }
 
-  function renderArchivePage(page){
-    var totalPages = Math.max(1, Math.ceil(archiveFilteredCards.length / ARCHIVE_PAGE_SIZE));
-    page = Math.min(Math.max(1, page), totalPages);
-    archiveCurrentPage = page;
-    var start = (page - 1) * ARCHIVE_PAGE_SIZE;
-    var pageItems = archiveFilteredCards.slice(start, start + ARCHIVE_PAGE_SIZE);
-
-    if(archiveCountEl){
-      if(archiveQuery.trim()){
-        archiveCountEl.hidden = false;
-        archiveCountEl.textContent = '검색 결과 ' + archiveFilteredCards.length + '건';
-      } else {
-        archiveCountEl.hidden = true;
-      }
-    }
-
-    archiveBodyEl.innerHTML = pageItems.length
-      ? '<ul class="cards">' + pageItems.map(flatCardHtml).join('') + '</ul>'
-      : (archiveQuery.trim()
-          ? '<p class="archive-msg">"' + escapeHtml(archiveQuery.trim()) + '"에 대한 검색 결과가 없습니다.</p>'
-          : '<p class="archive-msg">저장된 기록이 없습니다.</p>');
-
-    if(totalPages > 1){
-      var pagerHtml = '';
-      for(var i = 1; i <= totalPages; i++){
-        pagerHtml += '<button type="button" class="page-btn' + (i === page ? ' active' : '') + '" data-page="' + i + '" aria-current="' + (i === page ? 'true' : 'false') + '">' + i + '</button>';
-      }
-      archivePagerEl.innerHTML = pagerHtml;
-      archivePagerEl.hidden = false;
-      archivePagerEl.querySelectorAll('.page-btn').forEach(function(btn){
-        btn.addEventListener('click', function(){
-          renderArchivePage(parseInt(btn.getAttribute('data-page'), 10));
-          archiveBodyEl.scrollIntoView({ block: 'start' });
-        });
-      });
-    } else {
-      archivePagerEl.hidden = true;
-      archivePagerEl.innerHTML = '';
-    }
+  /* 오늘 꼭 볼 1건: 가장 최근 브리핑의 기사 중 학교 보건과 가까운 것(학생·학교·감염병 등) → 기사 날짜가 최근인 것 */
+  var SCHOOL = /학교|학생|보건교사|보건실|교육청|교육지원청|소아|청소년|어린이|아동|감염|식중독|백신|예방접종|독감|인플루엔자|응급|심폐소생|AED|알레르기|아나필락시스/;
+  function pickHero(list, latestDoc){
+    var best = null, bestScore = -1;
+    list.forEach(function(e){
+      if(e.doc !== latestDoc) return;
+      var s = (SCHOOL.test(e.item.title) ? 3 : 0) + (SCHOOL.test(e.item.desc) ? 1 : 0) + (e.cat === 'incident' ? 1 : 0);
+      if(s > bestScore || (s === bestScore && best && e.date > best.date)){ best = e; bestScore = s; }
+    });
+    return best;
   }
 
-  function loadArchive(){
-    if(archiveLoaded) return;
-    archiveLoaded = true;
-    if(!window.claude || !window.claude.use){
-      archiveBodyEl.innerHTML = '<p class="archive-msg">지난 기록을 이 보기에서는 불러올 수 없습니다.</p>';
-      return;
-    }
-    window.claude.use('db').then(function(db){
-      if(!db){
-        archiveBodyEl.innerHTML = '<p class="archive-msg">지난 기록을 불러올 수 없습니다.</p>';
-        return null;
-      }
-      return db.collection('digests').orderBy('date', 'desc').limit(1000).get();
-    }).then(function(snap){
-      if(!snap) return;
-      archiveDocs = snap.docs.map(function(s){ return s.data(); }).filter(function(d){ return d && d.date; });
-      archiveAllCards = flattenAllCards(archiveDocs);
-      archiveFilteredCards = archiveAllCards.slice();
-      if(!archiveAllCards.length){
-        archiveBodyEl.innerHTML = '<p class="archive-msg">아직 저장된 과거 기록이 없습니다. 매일 자동 갱신될 때마다 이곳에 쌓입니다.</p>';
-        return;
-      }
-      if(archiveSearchWrapEl) archiveSearchWrapEl.hidden = false;
-      renderArchivePage(1);
-    }).catch(function(){
-      archiveBodyEl.innerHTML = '<p class="archive-msg">지난 기록을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.</p>';
-      archiveLoaded = false;
+  /* ---- 국내·해외 ---- */
+  function renderRegion(r, items, latestDoc){
+    var mine = items.filter(function(e){ return e.region === r; });
+    var hero = pickHero(mine, latestDoc);
+    var html = hero ? heroHtml(hero) : '';
+    var shown = hero ? 1 : 0;
+    CATS.forEach(function(c){
+      var list = mine.filter(function(e){ return e.cat === c && e !== hero; }).slice(0, KEEP);
+      if(!list.length) return;
+      shown += list.length;
+      html += '<section class="category"><h2><span class="tag tag-' + c + '"><span class="swatch"></span>' + CATEGORY_LABEL[c] + '</span>' +
+        '<span class="cat-meta">' + list.length + '건 · 최신 ' + escapeHtml(shortDate(list[0].date)) + '</span></h2>' +
+        '<ul class="cards">' + list.map(function(e){ return cardHtml(e, false); }).join('') + '</ul></section>';
+    });
+    panels[r].innerHTML = html || '<p class="archive-msg">아직 소식이 없어요.</p>';
+    setCount(r, shown);
+  }
+  function setCount(target, n){
+    var t = document.querySelector('.tab[data-target="' + target + '"] .count');
+    if(t) t.textContent = n ? String(n) : '';
+  }
+
+  /* ---- 카드가 화면에 들어올 때 살짝 떠오르게 ---- */
+  var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function(entries){
+    entries.forEach(function(entry, i){
+      if(entry.isIntersecting){ setTimeout(function(){ entry.target.classList.add('visible'); }, i * 40); io.unobserve(entry.target); }
+    });
+  }, { threshold:0.12 }) : null;
+  function revealVisible(){
+    document.querySelectorAll('.card:not(.visible)').forEach(function(card){
+      if(card.offsetParent === null) return;
+      if(io) io.observe(card); else card.classList.add('visible');
     });
   }
 
-  /* ---- 국내·해외 카드: 저장소의 기록에서 카테고리마다 항상 3개 (오늘 소식이 모자라면 지난 소식으로 채움) ---- */
-  var KEEP = 3;
-  function fillLatest(docs){
-    var cats = ['drug','treatment','incident'];
-    var seen = {};
-    var picked = { domestic:{drug:[],treatment:[],incident:[]}, intl:{drug:[],treatment:[],incident:[]} };
-    docs.forEach(function(d){
-      ['domestic','intl'].forEach(function(r){
-        cats.forEach(function(c){
-          var arr = (d[r] && d[r][c]) || [];
-          arr.forEach(function(it){
-            if(!it || !it.title) return;
-            var key = r + '|' + c + '|' + (it.href || it.title);
-            if(seen[key]) return;
-            seen[key] = 1;
-            if(picked[r][c].length < KEEP) picked[r][c].push(it);
-          });
-        });
-      });
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      tabs.forEach(function(t){ t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
+      tab.classList.add('active'); tab.setAttribute('aria-selected', 'true');
+      var target = tab.getAttribute('data-target');
+      Object.keys(panels).forEach(function(k){ panels[k].hidden = (k !== target); });
+      if(target === 'archive') renderArchive();
+      revealVisible();
     });
-    ['domestic','intl'].forEach(function(r){
-      var sections = panels[r].querySelectorAll('.category');
-      cats.forEach(function(c, i){
-        var list = picked[r][c];
-        var ul = sections[i] && sections[i].querySelector('.cards');
-        if(!ul || !list.length) return;
-        ul.innerHTML = list.map(cardHtml).join('');
+  });
+
+  /* ---- 지난 기록 ---- */
+  var archiveAll = [], archiveFiltered = [], archiveQuery = '', archiveReady = false;
+  var bodyEl = document.getElementById('archiveBody'), pagerEl = document.getElementById('archivePager');
+  var searchWrap = document.getElementById('archiveSearchWrap'), searchEl = document.getElementById('archiveSearch');
+  var clearEl = document.getElementById('archiveSearchClear'), countEl = document.getElementById('archiveCount');
+
+  function matches(e, q){
+    return [e.item.title, e.item.desc, e.item.source, REGION_LABEL[e.region], CATEGORY_LABEL[e.cat]].join(' ').toLowerCase().indexOf(q) !== -1;
+  }
+  function applyFilter(){
+    var q = archiveQuery.trim().toLowerCase();
+    archiveFiltered = q ? archiveAll.filter(function(e){ return matches(e, q); }) : archiveAll.slice();
+    clearEl.hidden = !archiveQuery;
+    renderPage(1);
+  }
+  searchEl.addEventListener('input', function(){ archiveQuery = searchEl.value; applyFilter(); });
+  clearEl.addEventListener('click', function(){ archiveQuery = ''; searchEl.value = ''; applyFilter(); searchEl.focus(); });
+
+  function renderPage(page){
+    var total = Math.max(1, Math.ceil(archiveFiltered.length / ARCHIVE_PAGE_SIZE));
+    page = Math.min(Math.max(1, page), total);
+    var items = archiveFiltered.slice((page - 1) * ARCHIVE_PAGE_SIZE, page * ARCHIVE_PAGE_SIZE);
+    countEl.hidden = false;
+    countEl.textContent = archiveQuery.trim() ? '검색 결과 ' + archiveFiltered.length + '건' : '전체 ' + archiveAll.length + '건 · 기사 날짜 최신순';
+    bodyEl.innerHTML = items.length ? '<ul class="cards">' + items.map(function(e){ return cardHtml(e, true); }).join('') + '</ul>'
+      : '<p class="archive-msg">' + (archiveQuery.trim() ? '"' + escapeHtml(archiveQuery.trim()) + '"에 대한 검색 결과가 없습니다.' : '저장된 기록이 없습니다.') + '</p>';
+    if(total > 1){
+      var h = '';
+      for(var i = 1; i <= total; i++) h += '<button type="button" class="page-btn' + (i === page ? ' active' : '') + '" data-page="' + i + '"' + (i === page ? ' aria-current="page"' : '') + '>' + i + '</button>';
+      pagerEl.innerHTML = h; pagerEl.hidden = false;
+      pagerEl.querySelectorAll('.page-btn').forEach(function(b){
+        b.addEventListener('click', function(){ renderPage(parseInt(b.getAttribute('data-page'), 10)); bodyEl.scrollIntoView({ block:'start' }); });
       });
-    });
+    } else { pagerEl.hidden = true; pagerEl.innerHTML = ''; }
+    revealVisible();
+  }
+  function renderArchive(){
+    if(archiveReady){ revealVisible(); return; }
+    loadData().then(function(){
+      archiveReady = true;
+      if(!archiveAll.length){ bodyEl.innerHTML = '<p class="archive-msg">아직 저장된 과거 기록이 없습니다.</p>'; return; }
+      searchWrap.hidden = false;
+      applyFilter();
+    }).catch(function(){ bodyEl.innerHTML = '<p class="archive-msg">지난 기록을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.</p>'; });
+  }
+
+  /* ---- 시작 ---- */
+  loadData().then(function(docs){
+    var items = allItems(docs);
+    archiveAll = items;
     var latest = docs[0] && docs[0].date;
-    var upd = document.querySelector('.eyebrow .updated');
+    REGIONS.forEach(function(r){ renderRegion(r, items, latest); });
+    setCount('archive', items.length);
+    var upd = document.querySelector('.updated');
     if(latest && upd) upd.textContent = '업데이트 · ' + String(latest).replace(/-/g, '.');
-  }
+    revealVisible();
+  }).catch(function(){
+    REGIONS.forEach(function(r){ panels[r].innerHTML = '<p class="archive-msg">소식을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.</p>'; });
+  });
 
-  function loadLatest(){
-    if(!window.claude || !window.claude.use) return;
-    window.claude.use('db').then(function(db){
-      if(!db) return null;
-      return db.collection('digests').orderBy('date', 'desc').limit(60).get();
-    }).then(function(snap){
-      if(!snap) return;
-      var docs = snap.docs.map(function(s){ return s.data(); }).filter(function(d){ return d && d.date; });
-      if(docs.length) fillLatest(docs);
-    }).catch(function(){});
-  }
-  loadLatest();
+  /* 시험용: 이 화면의 정리 규칙을 밖에서 확인할 수 있게 */
+  window.__brief = { allItems: allItems, sameStory: sameStory, urlKey: urlKey, pickHero: pickHero };
 })();
 </script>
 </body></html>
