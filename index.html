@@ -5,7 +5,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="보건브리프">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="보건브리프 · 오늘의 보건 소식">
+<meta property="og:title" content="보건브리프 · 보건교사를 위한 하루 한 장 의학 브리핑">
 <meta property="og:description" content="보건교사를 위한 하루 한 장 의학 브리핑. 국내·해외 의약품, 치료법, 주요 보건 사건을 매일 정리해요.">
 <meta property="og:url" content="https://brief.mokkanurse.com/">
 <meta property="og:image" content="https://brief.mokkanurse.com/og.png">
@@ -171,6 +171,7 @@
   .archive-search-icon{width:18px;height:18px;flex:none;color:var(--faint);}
   .archive-search input{flex:1;border:none;outline:none;background:transparent;color:var(--ink);font-size:16px;font-family:inherit;min-width:0;}
   .archive-search input::placeholder{color:var(--faint);}
+  .archive-search input::-webkit-search-cancel-button,.archive-search input::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none;}
   .archive-search-clear{
     appearance:none;border:none;background:var(--track);color:var(--muted);flex:none;cursor:pointer;
     width:24px;height:24px;border-radius:50%;font-size:15px;line-height:1;display:flex;align-items:center;justify-content:center;
@@ -326,7 +327,8 @@
     try{ var u = new URL(h); return (u.hostname.replace(/^(www|m|mobile)\./, '') + u.pathname.replace(/\/+$/, '') + (/(^|&)(no|idxno|newsId|id)=/.test(u.search.slice(1)) ? u.search : '')).toLowerCase(); }
     catch(e){ return String(h || '').toLowerCase(); }
   }
-  function normTitle(t){ return String(t || '').replace(/^\s*(\[[^\]]*\]|[美英日中獨佛]\s)/g, '').replace(/[^0-9A-Za-z가-힣]/g, '').toLowerCase(); }
+  var ALIAS = [['앤크티바','anktiva'],['반라피아','vanrafia']];
+  function normTitle(t){ t = String(t || ''); ALIAS.forEach(function(a){ t = t.split(a[0]).join(a[1]); }); return t.replace(/^\s*(\[[^\]]*\]|[美英日中獨佛]\s)/g, '').replace(/[^0-9A-Za-z가-힣]/g, '').toLowerCase(); }
   function bigrams(s){ var o = {}; for(var i = 0; i < s.length - 1; i++) o[s.substr(i, 2)] = 1; return o; }
   function dice(a, b){
     var A = bigrams(a), B = bigrams(b), na = 0, nb = 0, hit = 0, k;
@@ -342,7 +344,7 @@
     if(x.key === y.key) return true;
     if(x.cat !== y.cat || x.region !== y.region) return false;
     if(daysApart(x.date, y.date) > 7) return false;
-    if(x.q && y.q && dice(x.q, y.q) < 0.5) return false;
+    if(x.q && y.q && dice(x.q, y.q) < 0.5 && y.nt.indexOf(x.q) < 0 && x.nt.indexOf(y.q) < 0) return false;
     return dice(x.nt, y.nt) >= 0.45;
   }
 
@@ -453,7 +455,10 @@
   var clearEl = document.getElementById('archiveSearchClear'), countEl = document.getElementById('archiveCount');
 
   function matches(e, q){
-    return [e.item.title, e.item.desc, e.item.source, REGION_LABEL[e.region], CATEGORY_LABEL[e.cat]].join(' ').toLowerCase().indexOf(q) !== -1;
+    var hay = [e.item.title, e.item.desc, e.item.source, REGION_LABEL[e.region], CATEGORY_LABEL[e.cat]].join(' ').toLowerCase();
+    if(hay.indexOf(q) !== -1) return true;
+    for(var ai = 0; ai < ALIAS.length; ai++){ if((ALIAS[ai][0] === q && hay.indexOf(ALIAS[ai][1]) !== -1) || (ALIAS[ai][1] === q && hay.indexOf(ALIAS[ai][0]) !== -1)) return true; }
+    return false;
   }
   function applyFilter(){
     var q = archiveQuery.trim().toLowerCase();

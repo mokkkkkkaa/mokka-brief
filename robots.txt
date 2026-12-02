@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://brief.mokkanurse.com/sitemap.xml
