@@ -79,7 +79,7 @@
 
   /* header */
   .hero-head{padding:8px 0 24px;}
-  .title-row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px 22px;}
+  .title-row{display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:10px 22px;}
   .nav-brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.02em;color:var(--accent);padding-right:22px;border-right:1px solid var(--line);}
   .nav-brand .mark{width:38px;height:38px;border-radius:12px;background:var(--accent);display:flex;align-items:center;justify-content:center;flex:none;}
   .nav-brand .mark svg{width:18px;height:18px;}
@@ -197,6 +197,8 @@
     transition:background .2s var(--ease),color .2s var(--ease),transform .2s var(--ease);
   }
   .page-btn:hover{color:var(--ink);}
+  .page-gap{color:var(--muted);font-weight:700;min-width:20px;text-align:center;user-select:none;}
+  @media (max-width:560px){.archive-pager{gap:4px;}.page-btn{min-width:34px;height:36px;font-size:13.5px;}.page-gap{min-width:14px;}}
   .page-btn:active{transform:scale(.94);}
   .page-btn.active{background:var(--accent);color:#fff;}
 
@@ -478,8 +480,16 @@
     bodyEl.innerHTML = items.length ? '<ul class="cards">' + items.map(function(e){ return cardHtml(e, true); }).join('') + '</ul>'
       : '<p class="archive-msg">' + (archiveQuery.trim() ? '"' + escapeHtml(archiveQuery.trim()) + '"에 대한 검색 결과가 없습니다.' : '저장된 기록이 없습니다.') + '</p>';
     if(total > 1){
-      var h = '';
-      for(var i = 1; i <= total; i++) h += '<button type="button" class="page-btn' + (i === page ? ' active' : '') + '" data-page="' + i + '"' + (i === page ? ' aria-current="page"' : '') + '>' + i + '</button>';
+      /* 쪽 번호는 처음·끝·지금 쪽 앞뒤만 (1 … 4 5 6 … 34), 좁은 화면은 앞뒤 1쪽 */
+      var near = window.innerWidth < 560 ? 1 : 2, h = '', last = 0;
+      var btn = function(i, label, aria){ return '<button type="button" class="page-btn' + (i === page && !aria ? ' active' : '') + '" data-page="' + i + '"' + (i === page && !aria ? ' aria-current="page"' : '') + (aria ? ' aria-label="' + aria + '"' : ' aria-label="' + i + '쪽"') + '>' + label + '</button>'; };
+      if(page > 1) h += btn(page - 1, '‹', '이전 쪽');
+      for(var i = 1; i <= total; i++){
+        if(i !== 1 && i !== total && Math.abs(i - page) > near) continue;
+        if(last && i - last > 1) h += (i - last === 2) ? btn(last + 1, String(last + 1)) : '<span class="page-gap" aria-hidden="true">…</span>';
+        h += btn(i, String(i)); last = i;
+      }
+      if(page < total) h += btn(page + 1, '›', '다음 쪽');
       pagerEl.innerHTML = h; pagerEl.hidden = false;
       pagerEl.querySelectorAll('.page-btn').forEach(function(b){
         b.addEventListener('click', function(){ renderPage(parseInt(b.getAttribute('data-page'), 10)); bodyEl.scrollIntoView({ block:'start' }); });
