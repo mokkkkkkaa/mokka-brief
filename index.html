@@ -20,7 +20,9 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap">
+<!-- Pretendard 자체 호스팅(/fonts, SIL OFL 1.1 — fonts/Pretendard-LICENSE.txt). 보건일지(www·app)와 같은 글꼴 -->
+<link rel="preload" href="/fonts/Pretendard-Regular.subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/pretendard.css">
 <style>
   /* Toss 스타일: 회색 바탕 위 흰 카드, 큰 굵은 제목, 파란 포인트 하나, 군더더기 없는 여백 */
   :root{
@@ -68,7 +70,7 @@
   *{box-sizing:border-box;}
   body{
     margin:0;background:var(--bg); color:var(--ink);
-    font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",-apple-system,BlinkMacSystemFont,sans-serif;
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",-apple-system,BlinkMacSystemFont,sans-serif;
     font-size:16px; line-height:1.6; word-break:keep-all; font-variant-numeric:tabular-nums;
     -webkit-font-smoothing:antialiased;
   }
